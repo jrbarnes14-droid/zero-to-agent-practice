@@ -6,3 +6,5 @@ and pull request shown in the series happens for real, in this repo —
 not staged for the camera.
 
 This repository is used on camera in the Zero to Agent series on AgenticByJB.
+
+Real branch, real commit, real push — Zero to Agent, Episode 5.
