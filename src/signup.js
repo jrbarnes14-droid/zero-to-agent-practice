@@ -2,9 +2,10 @@
 
 export function validate(values) {
   const errors = {};
-  if (!values.email) {
+  const email = String(values.email || '').trim();
+  if (!email) {
     errors.email = 'Email is required';
-  } else if (!values.email.includes('@')) {
+  } else if (!email.includes('@')) {
     errors.email = 'Enter a valid email address';
   }
   if (!values.password) {
