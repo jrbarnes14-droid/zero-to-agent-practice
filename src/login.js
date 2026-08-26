@@ -1,17 +1,17 @@
-// Login form — the existing pattern in this codebase.
-// Validation lives in one validate() function, returns a field->message map.
+// Login form.
+
+import { isRequired, isEmail, runRules } from './validators.js';
+
+const rules = {
+  email: [
+    { test: isRequired, message: 'Email is required' },
+    { test: isEmail, message: 'Enter a valid email address' },
+  ],
+  password: [{ test: isRequired, message: 'Password is required' }],
+};
 
 export function validate(values) {
-  const errors = {};
-  if (!values.email) {
-    errors.email = 'Email is required';
-  } else if (!values.email.includes('@')) {
-    errors.email = 'Enter a valid email address';
-  }
-  if (!values.password) {
-    errors.password = 'Password is required';
-  }
-  return errors;
+  return runRules(values, rules);
 }
 
 export function onSubmit(values) {
